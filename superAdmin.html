@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理员</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- 引入 jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- 引入 DataTables -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="js/superAdminister.js"></script>
+    <!-- 引入 xlsx 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!--     引入 Chart.js 库-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入 chartjs-plugin-zoom 插件 -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <!-- 引入 date-fns 和 chartjs-adapter-date-fns -->
+    <!--    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/date_fns.min.js"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+<div class="sidebar">
+    <div class="profile-section">
+        <div class="avatar-container">
+            <img src="php/get/getHead.php" onclick="document.getElementById('avatar').click()" alt="用户头像" class="profile-avatar" id="head">
+            <form id="avatarForm" enctype="multipart/form-data" style="display: none;">
+                <input type="file" id="avatar" name="avatar" accept="image/*">
+            </form>
+        </div>
+        <div class="username" id="username">超级管理员</div>
+    </div>
+    <div class="nav-menu">
+        <a href="#appointments" class="nav-item" data-content="appointments-list">
+            <i class="fa-solid fa-calendar-days"></i> 预约管理
+        </a>
+        <a href="#finish" class="nav-item" data-content="finish-list">
+            <i class="fa-solid fa-check"></i> 已完成订单
+        </a>
+        <a href="#users" class="nav-item" data-content="users-list">
+            <i class="fa-solid fa-users"></i> 用户管理
+        </a>
+        <a href="#admins" class="nav-item" data-content="admins-list">
+            <i class="fa-solid fa-user-shield"></i> 管理员管理
+        </a>
+        <a href="#statistics" class="nav-item" data-content="statistics-list">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> 订单统计
+        </a>
+    </div>
+    <div class="logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"> 退出登录</i>
+    </div>
+</div>
+
+<div class="content-area" id="contentArea">
+<!-- 预约管理部分 -->
+    <div id="appointments-list" class="content-section" style="margin-top: 0">
+        <h2 id="appointments">预约管理</h2>
+        <!-- <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6  onclick="document.getElementById('changeS').style.display = 'block';">点击此处更改预约状态</h6>
+            <h6 onclick="exportTableToExcel('rinses', '客户预约订单管理.xlsx')">导出预约管理表格</h6>
+        </div> -->
+
+        <!-- <div id="changeS" class="change" style="display: none">
+            <label>
+                确定车辆信息:<input type="text" placeholder="请输入车牌号（可复制粘贴）" id="carCode" style="border: none;background-color: rgba(255,255,255,0)">
+                确定预约日期：<input type="text" placeholder="请输入日期（可复制粘贴）" id="date" style="border: none;background-color: rgba(255,255,255,0)">
+                <button onclick="confirmCuster()" id="ok">确认预约</button>
+                <button onclick="cancelCuster()" id="no">取消预约</button>
+                <button onclick="finishCuster()" id="ook">完成订单</button>
+                <button onclick="document.getElementById('changeS').style.display = 'none';">关闭</button>
+            </label>
+        </div> -->
+        <table class="info-table" id="rinses">
+            <thead>
+            <tr>
+                <th>客户姓名</th>
+                <th>车牌号</th>
+                <th>预约时间</th>
+                <th>预约地点</th>
+                <th>联系方式</th>
+                <th>状态</th>
+            </tr>
+            </thead>
+            <tbody id="user-book">
+
+            </tbody>
+        </table>
+    </div>
+    
+
+    <!-- 已完成订单部分 -->
+    <div id="finish-list" class="content-section">
+        <h2 id="finish">已完成订单</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="exportTableToExcel('finished', '已完成订单.xlsx')">导出已完成订单</h6>
+        </div>
+        <table class="info-table" id="finished">
+            <thead>
+            <tr>
+                <th>客户姓名</th>
+                <th>车牌号</th>
+                <th>联系方式</th>
+                <th>预约时间</th>
+                <th>预约地点</th>
+                <th>状态</th>
+            </tr>
+            </thead>
+            <tbody id="user-finish">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 用户管理部分 -->
+    <div id="users-list" class="content-section">
+        <h2 id="users">用户管理</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="document.getElementById('changeC').style.display = 'block';">点击此处更改用户属性</h6>
+            <h6 onclick="exportTableToExcel('user', '用户管理.xlsx')">导出用户管理表格</h6>
+        </div>
+        <div id="changeC" class="change" style="display:none;">
+            目标人昵称:
+            <label>
+                <input type="text" placeholder="请输入昵称（可复制粘贴）" id="custers" style="border: none;background-color: rgba(255,255,255,0)">
+                <button onclick="up()" id="up">提权</button>
+                <button onclick="document.getElementById('changeC').style.display = 'none';">返回</button>
+            </label>
+        </div>
+        <table class="info-table" id="user">
+            <thead>
+            <tr>
+                <th>用户名</th>
+                <th>联系方式</th>
+                <th>用户属性</th>
+            </tr>
+            </thead>
+            <tbody id="user-list">
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- 管理员管理部分 -->
+    <div id="admins-list" class="content-section">
+        <h2 id="admins">管理员管理</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="document.getElementById('changeA').style.display = 'block';">点击此处更改管理员权限</h6>
+            <h6 onclick="exportTableToExcel('ad', '管理员管理.xlsx')">导出管理员管理表格</h6>
+        </div>
+        <div id="changeA" class="change" style="display:none;">
+            目标人昵称:
+            <label>
+                <input type="text" placeholder="请输入昵称（可复制粘贴）" id="ads" style="border: none;background-color: rgba(255,255,255,0)">
+                <button onclick="down()" id="down">降权</button>
+                <button onclick="document.getElementById('changeA').style.display = 'none';">返回</button>
+            </label>
+        </div>
+        <table class="info-table" id="ad">
+            <thead>
+            <tr>
+                <th>管理员姓名</th>
+                <th>手机号/联系方式</th>
+            </tr>
+            </thead>
+            <tbody id="ad-list">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 统计部分 -->
+    <div id="statistics-list" class="content-section">
+        <h2 id="statistics">订单统计</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="exportChartAsImage()">点击此处导出图表为图片</h6>
+            <h6 onclick="resetZoom()">重置缩放</h6>
+        </div>
+        <canvas id="statisticsChart" width="400" height="200"></canvas>
+    </div>
+
+</div>
+</body>
+</html>

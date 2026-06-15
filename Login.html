@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录账号</title>
+    <link rel="stylesheet" href="css/register.css">
+    <script type="text/javascript" src="js/login.js"></script>
+</head>
+<body>
+    <div class="box">
+        <div class="loginBox">
+                <div class="sign">
+                    <span>登录</span>
+                    <span style="font-size: 14px;color: #aaaaaa">Sign in</span>
+                </div>
+                <div class="input">
+                    <img src="picture/OIP-C%20(2).png" alt="用户头像" style="width: 9%;height: 9%">
+                    <input type="text" placeholder="请输入用户名" style="width: 100%;" id="name">
+                </div>
+                <div class="input">
+                    <img src="picture/lock.png" alt="密码" style="width: 9%;height: 9%">
+                    <input type="password" placeholder="请输入密码" style="width: 100%;" id="password">
+                </div>
+            <div class="forget">
+                <a href="emailLogin.html" style="border-bottom: 1px solid chocolate ;cursor: pointer;text-decoration: none;color: chocolate">验证码登录</a>
+                <a href="forget.html" style="border-bottom: 1px solid chocolate ;cursor: pointer;text-decoration: none;color: chocolate">忘记密码</a>
+            </div>
+            <div>
+                <span class="denglu" onclick="login()" style="border: none; color: white; cursor: pointer; text-decoration: none;" id="log">登录</span>
+                <a href="register.html" style="text-decoration: none;"><span class="denglu2">立即注册</span></a>
+            </div>
+        </div>
+        <div class="text"><h3>养“车”千日，
+            <br>&emsp;&emsp;用“车”一时。</h3></div>
+    </div>
+    <div id="Dialog">
+        <div class="dialog-content" id="dialog-content" style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="main-content"></h3>
+        </div>
+    </div>
+</body>
+</html>

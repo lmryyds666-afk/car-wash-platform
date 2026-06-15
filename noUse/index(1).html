@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洗车服务平台</title>
+    <link rel="stylesheet" href="index.css" >
+    <script src="../js/index.js"></script>
+</head>
+<body>
+    <div class="background">
+        <div class="headBackGrond">
+            <div class="head">
+                <span style="font-size: x-large;color: brown"><i>欢迎来到洗车服务平台</i></span>
+                <span style="font-size: 14px;color: black">给你一个全新的洗车服务感受</span>
+            </div>
+            <div class="titleHead" style="width: 100%;">
+                <table style="width: 100%">
+                    <tr>
+                        <th><a href="index(1).html" style="text-decoration: none;">首页</a></th>
+                        <th><a href="../rinse.html" style="text-decoration: none;">上门清洗预约</a></th>
+                        <th><a href="Wash.html" style="text-decoration: none;">清洗价目表</a></th>
+                        <th><a href="#" style="text-decoration: none;">服务一览</a></th>
+                        <th><a href="Cost.html" style="text-decoration: none;">费用查询</a></th>
+                    </tr>
+                </table>
+            </div>
+            <div class="search">
+                <form action="../search.html" method="get">
+                    <input type="text" name="q" spellcheck="true" class="searchBox" placeholder="输入关键词" required>
+                    <button type="submit" style="position: absolute;right: 10px;background: none;border: none;">
+                        <img src="../picture/search.png" alt="search" width="23" height="23">
+                    </button>
+                </form>
+            </div>
+            <div class="login">
+                <a href="../Login.html" id="userHead"><img src="php/getHead.php" style="height: 45px;width: 45px;border-radius: 25px" alt="用户头像" class="profile-avatar" id="head"></a>
+                <p><a href="../Login.html" style="text-decoration: none;color: #00ffff" id="loginLink"></a></p>
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="container">
+                <img src="../picture/car/s1.jpg" alt="s1.jpg">
+                <img src="../picture/car/s2.jpg" alt="s2.jpg">
+                <img src="../picture/car/s3.jpg" alt="s3.jpg">
+                <img src="../picture/car/s4.jpg" alt="s4.jpg">
+                <img src="../picture/car/s5.jpg" alt="s5.jpg">
+                <img src="../picture/car/s6.jpg" alt="s6.jpg">
+                <img src="../picture/car/s7.jpg" alt="s7.jpg">
+                <img src="../picture/car/s8.jpg" alt="s8.jpg">
+                <img src="../picture/car/s9.jpg" alt="s9.jpg">
+            </div>
+            <div class="shift">
+                <button onclick="leftShift()" class="left">&lt;</button>
+                <button onclick="rightShift()" class="right">&gt;</button>
+            </div>
+            <div class="bottom">
+                <button class="circle active" onclick="setIndex(0)"></button>
+                <button class="circle" onclick="setIndex(1)"></button>
+                <button class="circle" onclick="setIndex(2)"></button>
+                <button class="circle" onclick="setIndex(3)"></button>
+                <button class="circle" onclick="setIndex(4)"></button>
+                <button class="circle" onclick="setIndex(5)"></button>
+                <button class="circle" onclick="setIndex(6)"></button>
+                <button class="circle" onclick="setIndex(7)"></button>
+                <button class="circle" onclick="setIndex(8)"></button>
+            </div>
+        </div>
+        <div class="information">
+            <div class="info-card">
+                <div class="infoImage">
+                    <img src="../picture/information1.png" alt="关于我们">
+                </div>
+                <div class="content">
+                    <a href="../video/1.mp4" style="text-decoration: none" target="_blank">
+                    <h3>关于我们</h3>
+                    <p>我们是专业的汽车美容服务提供商，拥有超过15年的行业经验和一支由50多名技术专家组成的专业团队。我们的服务网点遍布全国各大城市，每年为超过10万辆汽车提供专业的清洗和养护服务。</p>
+                    <p>我们引进了最先进的清洗设备和环保清洁产品，确保每一次服务都能达到最高标准。我们的技师团队都经过严格的专业培训和认证，能够为各类车型提供个性化的护理方案。</p>
+                    <div class="mains">
+                        <span class="main">15年经验</span>
+                        <span class="main">50+专家团队</span>
+                        <span class="main">100%满意保证</span>
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="infoImage">
+                    <img src="../picture/information2.png" alt="汽车性能">
+                </div>
+                <div class="content">
+                    <h3>专业服务</h3>
+                    <p>我们提供全方位的汽车美容和养护服务，包括精细化洗车、车漆护理、内饰清洁、发动机舱清洗等。采用进口的清洁用品和专业设备，确保您的爱车得到最细致的呵护。</p>
+                    <p>定期的专业保养不仅能让您的爱车保持靓丽外表，还能有效延长车辆使用寿命，提升行驶安全性。我们的服务团队会为每位车主定制个性化的养护方案。</p>
+                    <div class="mains">
+                        <span class="main">精细化洗车</span>
+                        <span class="main">内饰护理</span>
+                        <span class="main">发动机清洗</span>
+                    </div>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="infoImage">
+                    <img src="../picture/information3.png" alt="科普知识">
+                </div>
+                <div class="content">
+                    <a href="../tip/tip/index%20(1).html" style="text-decoration: none">
+                    <h3>汽车知识</h3>
+                    <p>我们定期更新专业的汽车保养知识，包括日常维护技巧、季节性保养要点、常见问题解决方案等。通过详实的图文教程和视频讲解，帮助车主掌握基本的汽车护理知识。</p>
+                    <p>同时，我们还提供一对一的咨询服务，专业技师为您解答各类汽车保养问题，提供个性化的建议和解决方案。让每位车主都能成为懂车的好车主。</p>
+                    <div class="mains">
+                        <span class="main">每周更新</span>
+                        <span class="main">专家解答</span>
+                        <span class="main">视频教程</span>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer><a href="https://www.thnu.edu.cn/thnu/index.html"><img src="../picture/logo.png" alt=""><br>版权归属&copy;通化师范学院</a></footer>
+</body>
+</html>

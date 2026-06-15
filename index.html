@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>极速洗车 - 专业汽车护理</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="js/index.js"></script>
+
+
+</head><style>
+
+    .navbar {
+        overflow: hidden;
+    }
+
+    .navbar a {
+        float: left;
+        font-size: 16px;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+    }
+
+    .dropdown {
+        float: left;
+
+    }
+
+    .dropdown .dropbtn {
+        color: black;
+        border: none;
+        outline: none;
+        background: none;
+        font-family: inherit;
+        margin: 0;
+    }
+
+    .navbar a:hover, .dropdown:hover .dropbtn {
+        color: #3498db;
+        /*transform:scale(1.1%);*/
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 160px;
+        z-index: 1;
+    }
+
+    .dropdown-content a {
+        float: none;
+        text-decoration: none;
+        background-color: rgba(255, 255, 255, 0.77);
+        border-radius: 20px;
+        display: block;
+        width: 100px;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    .dropdown-content a:hover {
+        color: black;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+</style>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">高效预约线下洗车平台</div>
+            <div class="search">
+                <img src="picture/search.png" alt="search" width="15px" height="15px" onclick="searchInfo()" style="cursor: pointer">
+                    <label>
+                        <input type="text" name="q" spellcheck="true" placeholder="关键词查询..." id="search">
+                    </label>
+            </div>
+
+
+            <ul class="nav-links">
+                <li><a href="serverList.html">服务一览</a></li>
+                <li><a href="rinse.html">清洗预约</a></li>
+                <li><a href="serverprice.html" target="_blank">服务价目表</a></li>
+                <li><a href="washmap.html">map</a></li>
+                <li><a href="video/about.mp4" target="_blank">关于我们</a></li>
+                <li><div class="navbar">
+                        <div class="dropdown">
+                            <button class="dropbtn">客服咨询
+                                <i class="fa fa-caret-down"></i>
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#">意见反馈</a>
+                                <a href="feedBack.html">在线客服</a>
+                                <a href="#">疑难解答</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="login">
+                <a href="Login.html" id="userHead"><img style="height: 32px;width: 32px;border-radius: 25px" alt="用户头像" class="profile-avatar" id="head" src=""></a>
+                <p style="min-width: 32px;text-align: center;"><a href="Login.html" style="text-decoration: none;color: #686868;" id="loginLink">登录</a></p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <div class="hero">
+            <div class="hero-slides">
+                <div class="slide" style="background-image: url('picture/01.webp');"></div>
+                <div class="slide" style="background-image: url('picture/03.webp');"></div>
+                <div class="slide" style="background-image: url('css/02.webp');"></div>
+                <div class="slide" style="background-image: url('css/car-wash-hero(1).png');"></div>
+            </div>
+            <div class="hero-content">
+                <section>
+                    <h1>专业汽车护理专家</h1>
+                    <p><mark
+                            style="color:white;background-color:  #686868; opacity: 0.8; border-radius: 14px; padding: 5px 8px;">
+                        让您的爱车焕然一新
+                        享受五星级的洗车体验
+                        快速高效，环保配方
+                    </mark>
+                    </p>
+                    <br>
+                    <p> <mark
+                            style="color:white;background-color: #686868; opacity: 0.8; border-radius: 19px; padding: 5px 8px;">全程专业护理</mark>
+                    </p>
+
+                    <button style="margin-top: 1rem; padding: 1rem 2.5rem;"><a href="video/about.mp4" style="text-decoration: none; color: white;" target="_blank"><i class="fa-solid fa-circle-play">
+                    </i> 视频了解</a></button>
+                </section>
+            </div>
+    </div>
+
+    <!-- 服务项目 -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="service-card">
+                <i class="fas fa-shower"></i>
+                <h3>深度清洗</h3>
+                <p>内外全面清洁，包含发动机舱清洁和轮胎保养</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>漆面修复</h3>
+                <p>去除划痕和氧化层，恢复车身亮丽光泽</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-recycle"></i>
+                <h3>环保洗车</h3>
+                <p>使用生物降解清洁剂，保护环境的同时保护爱车</p>
+            </div>
+        </div>
+    </section>
+    <div class="information">
+        <div class="info-card">
+
+            <div class="infoImage">
+                <img src="picture/information1.png" alt="关于我们">
+            </div>
+            <a href="video/about.mp4" style="text-decoration: none">
+            <div class="content">
+                    <h3>关于我们</h3>
+                    <p>我们是专业的汽车美容服务提供商，拥有超过15年的行业经验和一支由50多名技术专家组成的专业团队。我们的服务网点遍布全国各大城市，每年为超过10万辆汽车提供专业的清洗和养护服务。</p>
+                    <p>我们引进了最先进的清洗设备和环保清洁产品，确保每一次服务都能达到最高标准。我们的技师团队都经过严格的专业培训和认证，能够为各类车型提供个性化的护理方案。</p>
+                    <div class="mains">
+                        <span class="main">15年经验</span>
+                        <span class="main">50+专家团队</span>
+                        <span class="main">100%满意保证</span>
+                    </div>
+            </div>
+            </a>
+        </div>
+        <div class="info-card">
+            <div class="infoImage">
+                <img src="picture/information2.png" alt="汽车性能">
+            </div>
+            <a href="serverList.html" style="text-decoration: none">
+            <div class="content">
+                <h3>专业服务</h3>
+                <p>我们提供全方位的汽车美容和养护服务，包括精细化洗车、车漆护理、内饰清洁、发动机舱清洗等。采用进口的清洁用品和专业设备，确保您的爱车得到最细致的呵护。</p>
+                <p>定期的专业保养不仅能让您的爱车保持靓丽外表，还能有效延长车辆使用寿命，提升行驶安全性。我们的服务团队会为每位车主定制个性化的养护方案。</p>
+                <div class="mains">
+                    <span class="main">精细化洗车</span>
+                    <span class="main">内饰护理</span>
+                    <span class="main">发动机清洗</span>
+                </div>
+            </div>
+            </a>
+        </div>
+        <div class="info-card">
+            <div class="infoImage">
+                <img src="picture/information3.png" alt="科普知识">
+            </div>
+            <div class="content">
+                <a href="tip/tip/index%20(1).html" style="text-decoration: none">
+                    <h3>保养研究</h3>
+                    <p>我们定期更新专业的汽车保养知识，包括日常维护技巧、季节性保养要点、常见问题解决方案等。通过详实的图文教程和视频讲解，帮助车主掌握基本的汽车护理知识。</p>
+                    <p>同时，我们还提供一对一的咨询服务，专业技师为您解答各类汽车保养问题，提供个性化的建议和解决方案。让每位车主都能成为懂车的好车主。</p>
+                    <div class="mains">
+                        <span class="main">每周更新</span>
+                        <span class="main">专家解答</span>
+                        <span class="main">视频教程</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <footer><a href="http://ysl.thtx.tech"><img src="picture/logo.png" alt="" width="40px" height="50px"><br>版权归属&copy;预约洗车服务平台</a></footer>
+</body>
+
+
+</html>

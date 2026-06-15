@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="css/personal.css">
+    <script src="js/personal.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+<!-- Loading 动画 -->
+<div id="loading" class="loading">
+    <i class="fas fa-spinner fa-spin"></i> 页面加载中...
+</div>
+
+    <div class="sidebar">
+        <div class="profile-section">
+            <div class="avatar-container">
+                <img src="php/get/getHead.php" onclick="document.getElementById('avatar').click()" alt="用户头像" class="profile-avatar" id="head">
+                <form id="avatarForm" enctype="multipart/form-data" style="display: none;">
+                    <input type="file" id="avatar" name="avatar" accept="image/*">
+                </form>
+            </div>
+            <div class="username" id="username">用户名</div>
+        </div>
+        <div class="nav-menu">
+            <a href="#book" class="nav-item" data-content="book-info">
+                <i class="fa-solid fa-calendar-days"></i> 我的预约
+            </a>
+            <a href="#finish" class="nav-item" data-content="finish-info">
+                <i class="fa-solid fa-check"></i> 我的完成订单
+            </a>
+            <a href="#base" class="nav-item" data-content="basic-info">
+                <i class="fa-solid fa-user"></i> 基本信息
+            </a>
+            <a href="#change" class="nav-item" data-content="edit-info">
+                <i class="fa-solid fa-pen-to-square"></i> 修改信息
+            </a>
+            <a href="#help" class="nav-item" data-content="help-info">
+                <i class="fa-solid fa-circle-question"></i> 帮助中心
+            </a>
+        </div>
+        <div class="logout" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"> 退出登录</i>
+        </div>
+    </div>
+    <!-- 基本信息部分 -->
+    <div class="content-area" id="contentArea">
+        <div id="book-info" class="content-section">
+            <h2 id="book">我的预约</h2>
+            <div><h6 style="color: rgba(239,239,89,0.81);right: 20%;cursor: pointer" onclick="document.getElementById('changeS').style.display = 'block';">点击此处取消并删除预约</h6></div>
+            <div id="changeS" class="change" style="display: none">
+                <label>
+                    <label for="cancelRinse">请填写日期:<input type="text" id="cancelRinse" placeholder="日期格式详见表，可复制粘贴" style="background: none;" ></label>
+                    <button onclick="cancelBook()">确定</button>
+                    <button onclick="document.getElementById('changeS').style.display = 'none';">返回</button>
+                </label>
+            </div>
+            <table class="info-table">
+                <thead>
+                <tr class="head">
+                    <th>清洗车辆</th>
+                    <th>预约时间</th>
+                    <th>预约地点</th>
+                    <th>状态</th>
+                </tr>
+                </thead>
+                <tbody id="user-book">
+<!--                    这里是预约数据的显示-->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="finish-info" class="content-section">
+            <h2 id="finish">我的完成订单</h2>
+            <div><h6 style="color: rgba(239,239,89,0.81); cursor: pointer;" onclick="showRatingOverlay()">点击此处进行评价</h6>
+            </div>
+<!--            <div id="rating" class="change" style="display: none">-->
+<!--                <label>-->
+<!--                    <label for="ratingDate">请填写日期:<input type="text" id="ratingDate" placeholder="请输入评价订单的日期" style="background: none;" ></label>-->
+<!--                    <button onclick="showRatingOverlay()">确定</button>-->
+<!--                    <button onclick="document.getElementById('rating').style.display = 'none';">返回</button>-->
+<!--                </label>-->
+<!--            </div>-->
+            <div id="rating-overlay" class="fullscreen-overlay">
+                <div class="rating-textarea-container">
+                    <!-- 星级评分 -->
+                    <div id="rating-star" class="star-rating" style="text-align: center; margin-bottom: 10px;">
+                        <span class="star" data-value="1">&#9733;</span>
+                        <span class="star" data-value="2">&#9733;</span>
+                        <span class="star" data-value="3">&#9733;</span>
+                        <span class="star" data-value="4">&#9733;</span>
+                        <span class="star" data-value="5">&#9733;</span>
+                    </div>
+                    <!-- 文字提示 -->
+                    <label for="ratingContent" style="display: block; text-align: center; margin-bottom: 10px;font-size: 20px"><b>请填写评价内容:</b></label>
+                    <!-- 大型文本框 -->
+                    <textarea id="ratingContent" placeholder="请输入评价内容" rows="6" style="width: 100%; padding: 10px; font-size: 16px; resize: none; background: rgba(255,255,255,0.9); border: 1px solid #ccc; border-radius: 8px;"></textarea>
+                    <!-- 按钮区域 -->
+                    <div class="button-group" style="margin-top: 20px; text-align: center;">
+                        <button onclick="rating()">确定</button>
+                        <button onclick="closeRatingOverlay()">返回</button>
+                    </div>
+                </div>
+            </div>
+            <table class="info-table">
+                <thead>
+                <tr class="head">
+                    <th>清洗车辆</th>
+                    <th>预约时间</th>
+                    <th>预约地点</th>
+                    <th>状态</th>
+                </tr>
+                </thead>
+                <tbody id="user-finish">
+<!--                    这里是完成订单的显示-->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="basic-info" class="content-section">
+            <h2 id="base">基本信息</h2>
+            <table class="info-table">
+                <tr>
+                    <th>昵称</th>
+                    <td id="name">用户昵称</td>
+                </tr>
+                <tr>
+                    <th>联系方式</th>
+                    <td id="mail">user@example.com</td>
+                </tr>
+                <tr>
+                    <th>用户属性</th>
+                    <td id="level">VIP 1</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 修改信息部分 -->
+        <div id="edit-info" class="content-section">
+            <h2 id="change">修改信息</h2>
+            <form class="edit-form">
+                <div class="form-group">
+                    <label for="nickname">昵称：</label>
+                    <input type="text" id="nickname" value="用户昵称" style="background-color: rgba(165,165,165,0.3);">
+                </div>
+                <button class="save-btn" onclick="editN()">保存修改</button>
+                <div class="form-group">
+                    <label for="oldPW">旧密码：</label>
+                    <input type="password" id="oldPW" style="background-color: rgba(165,165,165,0.3);">
+                    <label for="PW">新密码：</label>
+                    <input type="password" id="PW" style="background-color: rgba(165,165,165,0.3);">
+                    <label for="PWs">确认新密码：</label>
+                    <input type="password" id="PWs" style="background-color: rgba(165,165,165,0.3);">
+                </div>
+                <button class="save-btn" onclick="editP()">保存修改</button>
+                <div class="form-group">
+                    <label for="email">联系邮箱：</label>
+                    <input type="email" id="email" value="user@example.com" style="background-color: rgba(165,165,165,0.3);">
+                </div>
+                <button class="save-btn" onclick="editE()">保存修改</button>
+            </form>
+            <div id="cancel" onclick="cancel()">注销账户</div>
+        </div>
+
+        <div id="help-info" class="content-section">
+            <h2 id="help">帮助中心</h2>
+                <div class="help-item">
+                    <div class="help-title">常见问题</div>
+                    <div class="help-content">
+                        <div class="help-question">
+                            <div class="question-title">如何取消预约？</div>
+                            <div class="question-answer">1. 登录账号，点击“我的预约”； 2. 找到需要取消的预约，点击“取消预约”按钮； 3. 确认取消预约。</div>
+                        </div>
+                        <div class="help-question">
+                            <div class="question-title">如何修改个人信息？</div>
+                            <div class="question-answer">1. 登录账号，点击“我的信息”； 2. 修改个人信息，点击“保存修改”</div>
+                        </div>
+                        <div class="help-question">
+                            <div class="question-title">如何注销账户？</div>
+                            <div class="question-answer">1. 登录账号，点击“我的信息”； 2. 点击“注销账户”按钮； 3. 确认注销账户。</div>
+                        </div>
+                        <div class="help-question">
+                            <div class="help-title">联系我们</div>
+                            <div class="help-answer">
+                                <div class="help-question">
+                                    <div class="question-title">QQ：123456789</div>
+                                    <div class="question-answer">123456789@qq.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <div id="Dialog">
+        <div class="dialog-content" id="dialog-content" style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="main-content"></h3>
+        </div>
+    </div>
+</body>
+<script>
+    function showRatingOverlay() {
+        document.getElementById('rating-overlay').classList.add('active');
+    }
+
+    function closeRatingOverlay() {
+        document.getElementById('rating-overlay').classList.remove('active');
+    }
+</script>
+</html>

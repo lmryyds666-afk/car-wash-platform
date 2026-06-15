@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>极速洗车-预约中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=zCafoLFaA4e8PZr75JcMuwp1CK0o0X7q"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            min-height: 800px;
+        }
+
+        /* 左侧内容区 */
+        .left-content {
+            /* flex: 0 0 50%; */
+            flex: 0 0 47%;
+            background: linear-gradient(135deg, #2c1e3f 0%, #1a1226 100%);
+            font-size: small;
+            padding: 80px 40px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 800;
+           
+            color: #fff;
+            margin-bottom: 20px;
+            /* line-height: 1.2; */
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .sub-title {
+            /* font-size: 1.8rem; */
+            font-size: 1.2rem;
+            color: #a3a3a3;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .tags-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .tag {
+            /* background: rgba(255, 255, 255, 0.1); */
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: #ddd;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tag:hover {
+            /* background: rgba(255, 255, 255, 0.2); */
+            background-color: #c1c1c1;
+            transform: translateY(-2px);
+        }
+
+        /* 右侧背景区 */
+        .right-bg {
+            flex: 1;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url("picture/03.webp") center/cover;
+            position: relative;
+        }
+
+
+        /* 预约表单 */
+        .container1 {
+            background: rgba(255, 255, 255, 0.7);
+            padding :  3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+            max-width :  450px;
+            margin :  6rem auto;
+    
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color:rgb(65, 63, 63);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+
+
+
+
+        /* 固定导航 */
+        .fixed-nav {
+            position: fixed;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .nav-link {
+            width: 45px;
+            height: 45px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-content {
+                flex: 1;
+                padding: 40px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .right-bg {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 固定导航 -->
+    <div class="fixed-nav">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-circle-left" style="color:#a3a3a3;"></i></a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-calendar-check" style="color:#a3a3a3;"></i></a>
+        <a href="personal.html" class="nav-link"><i class="fa-solid fa-circle-right"  style="color:#a3a3a3;"></i></a>
+    </div>
+
+    <div class="container">
+        <!-- 左侧内容 -->
+        <div class="left-content">
+            <h1 class="main-title">WELCOME TO MAKE AN APPOINTMENT</h1>
+              <h2 class="sub-title">极速洗车&nbsp;-&nbsp;自由出行</h2>
+            <div class="tags-container">
+                <span class="tag">车漆护理</span>
+                <span class="tag">内饰清洁</span>
+                <span class="tag">发动机清洗</span>
+                <span class="tag">环保洗车</span>
+                <span class="tag">汽车美容</span>
+                <span class="tag">零件修复</span>
+            </div>
+        </div>
+
+        <!-- 右侧背景 -->
+        <div class="right-bg">
+            <!-- <div class="silhouette"></div> -->
+                 <div class="container1">
+                    <h2 style="text-align: center; padding: 3px;  color:rgb(65, 63, 63);">立即预约</h2>
+                        <div class="form-group">
+                            <label>姓名:
+                            <input type="text" id="name" required>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>车牌号码：
+                            <input type="text" id="carCode" required
+                                   pattern="^[\u4e00-\u9fa5]{1}[A-Z]{1}[A-Z0-9]{5}$" 
+                                   placeholder="例：京A12345">
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话：
+                            <input type="tel" id="phone" required pattern="[0-9]{11}">
+                            </label>
+                        </div>
+                         <div class="form-group">
+                             <label>预约地点：<i class="fa-solid fa-location-crosshairs"
+                                                style=" cursor: pointer; color: #666;"
+                                                onclick="getLocation()"></i>
+                                 <input type="text" id="place" required>
+
+                             </label>
+                         </div>
+
+                        <div class="form-group">
+                            <label>预约日期：
+                            <input type="datetime-local" id="datetime" required>
+                            </label>
+                        </div>
+            
+                        <div class="form-group">
+                            <label>服务类型：
+                            <select id="server" required>
+                                <option value="">请选择服务</option>
+                                <option value="标准洗车">标准洗车</option>
+                                <option value="精洗服务">精洗服务</option>
+                                <option value="内饰清洁">内饰清洁</option>
+                                <option value="全车打蜡">全车打蜡</option>
+                            </select>
+                            </label>
+                        </div>
+
+                        <button onclick="handUp()">提交预约</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    // 表单提交处理
+    async function handUp() {
+            const nikeName = localStorage.getItem('username');
+            const email = localStorage.getItem('mail');
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const place = document.getElementById('place').value;
+            const dateTime = document.getElementById('datetime').value;
+            const server = document.getElementById('server').value;
+            const carCode = document.getElementById('carCode').value;
+
+
+
+            if (!nikeName){
+                alert('若要预约请先登录');
+                window.location.href = 'Login.html';
+                return;
+            }
+            // 获取表单数据
+            const formData = {
+                realName: name,
+                carCode: carCode,
+                phone: phone,
+                place: place,
+                dateTime: dateTime,
+                server: server,
+                nikeName: nikeName,
+                email: email
+            };
+
+            // 简单验证
+            if (!formData.realName || !formData.carCode || !formData.phone || !formData.dateTime || !formData.server) {
+                alert('请填写所有必填项');
+            }
+
+            // 验证预约时间是否在过去
+            const selectedDateTime = new Date(formData.dateTime);
+            const currentDateTime = new Date();
+
+            if (selectedDateTime < currentDateTime) {
+                alert('不能预约过去的日期和时间，请选择未来的时间');
+                return;
+            }
+
+            const response = await fetch('php/date.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `realName=${encodeURIComponent(name)}&&carCode=${encodeURIComponent(carCode)}&&phone=${encodeURIComponent(phone)}&&place=${encodeURIComponent(place)}&&dateTime=${encodeURIComponent(dateTime)}&&server=${encodeURIComponent(server)}&&nikeName=${encodeURIComponent(nikeName)}&&email=${encodeURIComponent(email)}`
+            })
+            const result = await response.text();
+            if (result === "成功"){
+                alert('预约成功,待管理员确认！');
+            }
+            else{
+                alert('预约失败,请重试！');
+            }
+    }
+
+
+    function getLocation() {
+        if (typeof BMap === 'undefined') {
+            alert('请先加载百度地图API');
+            return;
+        }
+
+        const map = new BMap.Map();
+        const geolocation = new BMap.Geolocation();
+
+        geolocation.getCurrentPosition(function(r) {
+            if (this.getStatus() == BMAP_STATUS_SUCCESS) {
+                const point = r.point;
+                const gc = new BMap.Geocoder();
+
+                gc.getLocation(point, function(rs) {
+                    const addComp = rs.addressComponents;
+                    const business = rs.business || '';
+                    const poi = rs.surroundingPois && rs.surroundingPois[0] ? rs.surroundingPois[0].title : '';
+                    const sematic = rs.sematic_description || ''; // 获取语义化描述
+
+                    // 构建更详细的位置信息
+                    const locationDetails = [
+                        addComp.province,
+                        addComp.city,
+                        addComp.district,
+                        addComp.town || '', // 乡镇信息
+                        addComp.street,
+                        addComp.streetNumber,
+                        business,
+                        poi,
+                        sematic
+                    ].filter(Boolean).join(' ');
+
+                    document.getElementById('place').value = locationDetails;
+                }, {
+                    poi: true, // 启用POI信息获取
+                    extensions_poi: 1, // 获取更多POI信息
+                    extensions_town: true // 获取乡镇信息
+                });
+            } else {
+                alert('无法获取位置信息，请手动输入');
+            }
+        }, {
+            enableHighAccuracy: true,
+            maximumAge: 30000, // 缓存时间30秒
+            timeout: 10000 // 超时时间10秒
+        });
+    }
+
+</script>
+
+</html>

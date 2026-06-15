@@ -1,0 +1,31 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Logs / Temp
+*.log
+*.tmp
+
+# Dependencies (if using composer)
+/vendor/
+
+# Environment / sensitive config
+.env
+.env.local
+.env.*.local
+
+# Uploads / user-generated
+/picture/original/
+*.bak
+
+# Node (if any)
+node_modules/

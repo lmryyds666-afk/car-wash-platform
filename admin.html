@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理员</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- 引入 jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- 引入 DataTables -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="js/admin.js"></script>
+    <!-- 引入 xlsx 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!--     引入 Chart.js 库-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入 chartjs-plugin-zoom 插件 -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <!-- 引入 date-fns 和 chartjs-adapter-date-fns -->
+<!--    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/date_fns.min.js"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+<!-- Loading 动画 -->
+<div id="loading" class="loading">
+    <i class="fas fa-spinner fa-spin"></i> 页面加载中...
+</div>
+<div class="sidebar">
+    <div class="profile-section">
+        <div class="avatar-container">
+            <img src="php/get/getHead.php" onclick="document.getElementById('avatar').click()" alt="用户头像" class="profile-avatar" id="head">
+            <form id="avatarForm" enctype="multipart/form-data" style="display: none;">
+                <label>
+                    <input type="file" id="avatar" name="avatar" accept="image/*">
+                </label>
+            </form>
+        </div>
+        <div class="username" id="username">管理员</div>
+    </div>
+    <div class="nav-menu">
+        <a href="#appointments" class="nav-item" data-content="appointments-list">
+            <i class="fa-solid fa-calendar-days"></i> 预约管理
+        </a>
+        <a href="#my-appointments" class="nav-item" data-content="my-appointments-list">
+            <i class="fa-solid fa-clock-rotate-left"></i> 我的预约管理
+        </a>
+        <a href="#finish" class="nav-item" data-content="finish-list">
+            <i class="fa-solid fa-check"></i> 已完成订单
+        </a>
+        <a href="#my-finish" class="nav-item" data-content="my-finish-list">
+            <i class="fa-solid fa-clock"></i> 我的已完成订单
+        </a>
+        <a href="#statistics" class="nav-item" data-content="statistics-list" >
+            <i class="fa-solid fa-magnifying-glass-chart"></i> 订单统计
+        </a>
+    </div>
+    <div class="logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"> 退出登录</i>
+    </div>
+</div>
+<div class="content-area" id="contentArea">
+
+    <!-- 预约管理部分 -->
+    <div id="appointments-list" class="content-section" style="margin-top: 0">
+        <h2 id="appointments">预约管理</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="document.getElementById('changeS').style.display = 'block';">点击此处更改预约状态</h6>
+            <h6 onclick="exportTableToExcel('rinses-info', '客户预约订单.xlsx')">点击此处导出客户预约订单</h6>
+        </div>
+        <div id="changeS" class="change" style="display: none">
+            <label>
+                确定车辆信息:<input type="text" placeholder="请输入车牌号（可复制粘贴）" id="carCode" style="border: none;background-color: rgba(255,255,255,0)">
+                确定预约日期：<input type="text" placeholder="请输入日期（可复制粘贴）" id="date" style="border: none;background-color: rgba(255,255,255,0)">
+                <button onclick="confirmCuster()" class="ok">确认预约</button>
+                <button onclick="cancelReason()" class="no">取消预约</button>
+                <button onclick="document.getElementById('changeS').style.display = 'none';" class="close">关闭</button>
+            </label>
+        </div>
+        <table class="info-table" id="rinses-info">
+            <thead>
+            <tr>
+                <th>客户姓名</th>
+                <th>车牌号</th>
+                <th>预约时间</th>
+                <th>预约地点</th>
+                <th>联系方式</th>
+                <th>状态</th>
+            </tr>
+            </thead>
+            <tbody id="user-book">
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 我的预约管理部分 -->
+    <div id="my-appointments-list" class="content-section">
+        <h2 id="my-appointments">我的预约管理</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="document.getElementById('cancelMyP').style.display = 'block';">点击此处退订</h6>
+            <h6 onclick="exportTableToExcel('my-appointments', '我的预约订单.xlsx')">点击此处导出订单</h6>
+        </div>
+        <div id="cancelMyP" class="change" style="display: none" >
+            <label>
+                <label>确定车辆信息:<input type="text" placeholder="请输入车牌号（可复制粘贴）" id="cCarCode" style="border: none;background-color: rgba(255,255,255,0)"></label>
+                <label>确定预约日期：<input type="text" placeholder="请输入日期（可复制粘贴）" id="cDate" style="border: none;background-color: rgba(255,255,255,0)"></label>
+                <button onclick="rinseReback()" class="no">确认退订</button>
+                <button onclick="finishCuster()" class="ook">完成订单</button>
+                <button onclick="document.getElementById('cancelMyP').style.display = 'none';" class="close">关闭</button>
+            </label>
+        </div>
+        <table class="info-table" id="my-appointments-info">
+            <thead>
+                <tr>
+                    <th>客户姓名</th>
+                    <th>车牌号</th>
+                    <th>预约时间</th>
+                    <th>预约地点</th>
+                    <th>联系方式</th>
+                </tr>
+            </thead>
+            <tbody id="my-book">
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 已完成订单部分 -->
+    <div id="finish-list" class="content-section">
+        <h2 id="finish">已完成订单</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="exportTableToExcel('finished', '已完成订单.xlsx')">点击此处导出订单</h6>
+        </div>
+        <table class="info-table" id="finished">
+            <thead>
+            <tr>
+                <th>客户姓名</th>
+                <th>车牌号</th>
+                <th>联系方式</th>
+                <th>预约时间</th>
+                <th>预约地点</th>
+                <th>状态</th>
+            </tr>
+            </thead>
+            <tbody id="user-finish">
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 我的已完成订单部分-->
+    <div id="my-finish-list" class="content-section">
+        <h2 id="my-finish">我的已完成订单</h2>
+        <div style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="exportTableToExcel('my-finished', '我的已完成订单.xlsx')">点击此处导出订单</h6>
+        </div>
+        <table class="info-table" id="my-finished">
+            <thead>
+            <tr>
+                <th>客户姓名</th>
+                <th>车牌号</th>
+                <th>联系方式</th>
+                <th>预约时间</th>
+                <th>预约地点</th>
+            </tr>
+            </thead>
+            <tbody id="my-book-done">
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 统计部分 -->
+    <div id="statistics-list" class="content-section">
+        <h2 id="statistics">订单统计</h2>
+        <div  style="color: rgba(80,80,80,0.86);cursor: pointer;display: flex;justify-content: space-around;margin-bottom: 10px;background-color: rgba(134,236,246,0.74);border-radius: 20px">
+            <h6 onclick="exportChartAsImage()">点击此处导出图表为图片</h6>
+            <h6 onclick="resetZoom()">重置缩放</h6>
+        </div>
+        <canvas id="statisticsChart" width="400" height="200"></canvas>
+    </div>
+</div>
+
+<div id="overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000;"></div>
+<div id="cancelDialog" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; padding: 20px; z-index: 1001; border-radius: 5px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>预约取消原因</h3>
+        <span style="cursor: pointer;" onclick="closeDialog()">×</span>
+    </div>
+    <label for="cancelReason"><input type="text" id="cancelReason" placeholder="请输入取消原因" style="width: 100%; padding: 10px; margin-top: 10px;"></label>
+    <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+        <button onclick="submitCancel()">提交</button>
+        <button onclick="closeDialog()" style="margin-left: 10px;">返回</button>
+    </div>
+</div>
+<div id="Dialog">
+    <div class="dialog-content" id="dialog-content" style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="main-content"></h3>
+    </div>
+</div>
+</body>
+</html>

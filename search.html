@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>搜索结果 - 洗车服务平台</title>
+    <link rel="stylesheet" href="noUse/Cost.css">
+</head>
+<body>
+<div class="bg">
+    <!-- 可以复用index.html的头部代码 -->
+    <div id="search-results">
+        <h2>搜索结果</h2>
+        <div id="results-container"></div>
+    </div>
+</div>
+<script>
+    // 获取URL中的搜索参数
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get('q');
+
+    // 模拟搜索数据
+    const searchData = [
+        { title: "关于我们", content: "我们是专业的汽车美容服务提供商...", link: "video/1.mp4" },
+        { title: "保养知识", content: "我们每周不定期更新关于汽车的相关知识...", link: "视差滚动/视差滚动/index%20(1).html" },
+        { title: "汽车保养", content: "这里有着关于你所想知道的关于保养的知识...", link: "视差滚动/视差滚动/index%20(1).html" },
+        { title: "预约洗车", content: "让您随时随地进行线下预约洗车...", link:""},
+        { title: "价位表", content: "一目了然地知道服务价格...", link: "Wash.html"},
+        { title: "费用查询", content: "查询您所需的服务费用...", link: "cost/server.html"},
+        { title: "登录", content: "点击登录了解更多权益...", link: "Login.html"},
+        { title: "注册", content: "点击注册成为会员...", link: "Register.html"},
+        { title: "个人中心", content: "点击进入个人中心...", link: "personal.html"}// 添加更多可搜索的内容
+    ];
+
+    // 执行搜索
+    const resultsContainer = document.getElementById('results-container');
+    if (searchQuery) {
+        const results = searchData.filter(item =>
+            item.title.includes(searchQuery) || item.content.includes(searchQuery)
+        );
+
+        if (results.length > 0) {
+            results.forEach(result => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-result';
+                resultItem.innerHTML = `
+                        <h3><a href="${result.link}">${result.title}</a></h3>
+                        <p><a href="${result.link}">${result.content}</a></p>
+                    `;
+                resultsContainer.appendChild(resultItem);
+            });
+        } else {
+            resultsContainer.innerHTML = '<p>未找到相关结果</p>';
+        }
+    }
+</script>
+</body>
+</html>

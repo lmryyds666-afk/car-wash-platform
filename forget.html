@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>忘记密码</title>
+    <link rel="stylesheet" href="css/forget.css">
+    <script type="text/javascript" src="js/forget.js"></script>
+</head>
+<body>
+<div class="bg">
+    <div id="back"><a href="Login.html" style="text-decoration: none"><b><-返回</b></a></div>
+    <div id="headline">
+        <h1><i>忘记密码/密码重置</i></h1>
+        <form>
+            <ul class="table">
+                <li>
+                    <label for="username">用户名:</label>
+                    <input type="text" id="username" name="username" placeholder="账户名" required>
+                </li>
+                <li>
+                    <label for="email">联系方式:</label>
+                    <input type="email" id="email" name="email" placeholder="邮箱/电话" required>
+                </li>
+                <li>
+                    <label for="newPassword">新密码:</label>
+                    <input type="password" id="newPassword" name="newPassword" placeholder="区分大小写" required>
+                </li>
+                <li>
+                    <label for="confirmPassword">确认密码:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="再次确认密码" required>
+                </li>
+            </ul>
+            <button type="button" onclick="forget()">提交</button>
+            <button type="reset">重置</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

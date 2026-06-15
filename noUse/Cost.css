@@ -1,0 +1,103 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", sans-serif;
+    background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%); /*背景渐变色*/
+    min-height: 100vh;
+}
+
+.bg {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#back{
+    display: flex;
+    position: absolute;
+    background-color: rgba(255,255,255,0.3);
+    border-radius: 15px;
+    text-shadow: 0 6px 8px 5px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: auto;
+    padding: 5px;
+    left: 0;
+    top: 0;
+}
+
+#back{
+    transition: 0.5s ease;
+}
+#back:hover{
+    transition: 0.5s ease;
+    transform: scale(1.2) translateY(5px);
+}
+#back a{
+    color: #34495e;
+}
+
+#headline {
+    text-align: center;
+    padding: 40px 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+#headline h1 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.head2 {
+    text-align: center;
+    color: #34495e;
+    font-size: 30px;
+    margin: 30px 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.area201, .area101 {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.area201 div, .area101 div {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    color: #2c3e50;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+    height: 150px;
+    display: flex;
+    text-decoration: none;
+    width: 180px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px 0 rgba(78, 83, 154, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.area201 div:hover, .area101 div:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+}
+/*防止缩放变大就变丑*/
+@media (max-width: 800px) {
+    .area201, .area101 {
+        flex-direction: column;
+        align-items: center;
+    }
+    .area201 div, .area101 div {
+        width: 65%;
+    }
+}

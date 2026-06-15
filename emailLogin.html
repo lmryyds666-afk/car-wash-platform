@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>验证码登录</title>
+    <link rel="stylesheet" href="css/forget.css">
+    <script type="text/javascript" src="js/emailLogin.js"></script>
+</head>
+<body>
+<div class="bg">
+    <div id="back"><a href="Login.html" style="text-decoration: none"><b><-返回</b></a></div>
+    <div id="headline">
+        <h1><i>验证码登录</i></h1>
+        <form>
+            <ul class="table">
+                <li>
+                    <label for="username">用户名:</label>
+                    <input type="text" id="username" name="username" placeholder="账户名" required>
+                </li>
+                <li>
+                    <label for="code">验证码:</label>
+                    <input type="text" id="code" name="code" placeholder="区分大小写" required>
+                </li>
+                <li><button type="button" onclick="sendcode()" style="display: flex; justify-content: center; align-items: center;">发送验证码</button></li>
+            </ul>
+            <button type="button" onclick="check()">提交</button>
+            <button type="reset">重置</button>
+        </form>
+    </div>
+    <div id="Dialog">
+        <div class="dialog-content" id="dialog-content" style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="main-content"></h3>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>洗车服务平台</title>
+     <link rel="stylesheet" href="../css/peijian.css" >
+</head>
+<script>
+    window.onload = function() {
+        // 从localStorage获取用户名
+        const username = localStorage.getItem('username');
+        if (username) {
+            // 更新页面中的登录状态
+            const userHead = document.getElementById('userHead');
+            const loginLink = document.getElementById('loginLink');
+            if (loginLink) {
+                loginLink.textContent = username;
+                loginLink.href = 'personal.html';
+                userHead.href = 'personal.html';
+            }
+        } else {
+            // 如果没有用户名，显示默认登录链接
+            const loginLink = document.getElementById('loginLink');
+            if (loginLink) {
+                loginLink.textContent = '登录';
+                loginLink.href = 'login.html';
+            }
+        }
+    };
+
+</script>
+<body>
+    <div class="background">
+        <div class="headBackGrond">
+            <div class="head">
+                <span style="font-size: x-large;color: brown"><i>欢迎来到洗车服务平台</i></span>
+                <span style="font-size: 14px;color: black">给你一个全新的洗车服务感受</span>
+            </div>
+            <div class="titleHead" style="width: 100%;">
+                <table style="width: 100%">
+                    <tr>
+                        <th><a href="../index.html" style="text-decoration: none;">首页</a></th>
+                        <th><a href="../rinse.html" style="text-decoration: none;">上门清洗预约</a></th>
+                        <th><a href="#" style="text-decoration: none;">清洗价目表</a></th>
+                        <th><a href="Wash.html" style="text-decoration: none;">服务一览</a></th>
+                        <th><a href="Cost.html" style="text-decoration: none;">费用查询</a></th>
+                    </tr>
+                </table>
+            </div>
+            <div class="search">
+                <a href="" style="position: absolute;right: 0"><img src="../picture/search.png" alt="search" width="23"
+                                                                    height="23"></a>
+                <input type="text" spellcheck="true" class="searchBox" placeholder="输入关键词">
+            </div>
+            <div class="login">
+                <a href="../Login.html" target="_blank" id="userHead"><img src="../picture/OIP-C.jpg" alt="用户头像"
+                                                                           style="height: 45px;width: 45px;"></a>
+                <p><a href="../Login.html" style="text-decoration: none;color: #00ffff" target="_blank" id="loginLink">登录</a></p>
+            </div>
+        </div>
+        <div class="partList">
+            <h2>配件价目表</h2>
+            <table class="price-table">
+                <thead>
+                <tr>
+                    <th>品牌</th>
+                    <th>Logo</th>
+                    <th>服务项目</th>
+                    <th>价格</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td rowspan="3">雪佛兰（Chevrolet）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/xfl.png" alt="雪佛兰" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>700-1100￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>800-1300￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>40-90￥</td>
+                </tr>
+                <tr>
+                    <td rowspan="3">马自达（Mazda）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/mzd.png" alt="马自达" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>900-1400￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>1000-1600￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>60-120￥</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">日产（Nissan）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/rc.png" alt="日产" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>800-1200￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>900-1400￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>50-100￥</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">凯迪拉克（Cadillac）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/kdlk.png" alt="凯迪拉克" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>1000-1600￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>1200-2000￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>80-180￥</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">林肯（Lincoln）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/lk.png" alt="林肯" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>900-1400￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>1000-1600￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>60-120￥</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">宝马（BMW）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/bm.png" alt="宝马" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>1200-2000￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>1500-2800￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>100-250￥</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">奥迪（Audi）</td>
+                    <td rowspan="3"><img src="../picture/carlogo/ad.png" alt="奥迪" class="carlogo"></td>
+                    <td>前轮胎</td>
+                    <td>1000-1600￥</td>
+                </tr>
+                <tr>
+                    <td>后轮胎</td>
+                    <td>1200-2000￥</td>
+                </tr>
+                <tr>
+                    <td>空气滤芯</td>
+                    <td>80-180￥</td>
+                </tr>
+            </table>
+        </div>
+        <footer style="color: white;text-align: center;"><a href="https://www.thnu.edu.cn/thnu/channels/6.html" ><img src="../picture/logo.png" alt=""
+                                                                                                                      style="width: 200px;height: 52px;"><br>版权归属&copy;通化师范学院</a></footer>
+    </div>
+</body>
+
+</html>

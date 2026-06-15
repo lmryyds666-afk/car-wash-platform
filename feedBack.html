@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>反馈界面</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%; /* 改为 100% 占满容器 */
+            max-width: 100%; /* 或者设为更大值如 1200px */
+            margin: auto;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            display: flex;
+            align-items: start;
+            margin-bottom: 2rem; /* 原来是 1rem，改为 2rem 或更大 */
+            gap: 10px;
+        }
+
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.admin {
+            justify-content: flex-start;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+
+        .message.user .message-content {
+            background-color: #007bff;
+            color: white;
+            border-top-right-radius: 5px;
+        }
+
+        .message.admin .message-content {
+            background-color: #fff;
+            border-top-left-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .input-area {
+            border-radius: 10px;
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .send-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .send-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="back" onclick="window.location.href='index.html'"><i class="fa-solid fa-circle-left" style="color:#8c8c8c;">返回首页</i></div>
+<div class="chat-container" id="chatContainer">
+    <!-- 管理员消息 -->
+    <div class="message admin">
+        <div class="avatar">
+            <img src="picture/lock.png" alt="管理员头像">
+        </div>
+        <div class="message-content">
+            您好！有什么需要帮助您的吗？
+        </div>
+    </div>
+
+    <!-- 用户消息 -->
+    <div class="message user" id="message user">
+        <div class="message-content" id="message-content">
+        </div>
+        <div class="avatar">
+            <img src="picture/OIP-C.jpg" alt="用户头像">
+        </div>
+    </div>
+</div>
+
+<!-- 输入框区域 -->
+<div class="input-area">
+    <input type="text" id="messageInput" placeholder="输入消息..." />
+    <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+</div>
+
+<script>
+    window.onload = function () {
+        if (document.getElementById('message-content')) {
+            document.getElementById('message user').style.display = 'none';
+        }
+    }
+    function sendMessage() {
+        const input = document.getElementById('messageInput');
+        const messageText = input.value.trim();
+        if (!messageText) return;
+
+        const chatContainer = document.getElementById('chatContainer');
+
+        // 创建用户消息
+        const userMessage = document.createElement('div');
+        userMessage.className = 'message user';
+
+        const userContent = document.createElement('div');
+        userContent.className = 'message-content';
+        userContent.textContent = messageText;
+
+        const userAvatar = document.createElement('div');
+        userAvatar.className = 'avatar';
+        userAvatar.innerHTML = '<img src="picture/OIP-C.jpg" alt="用户头像">';
+
+        userMessage.appendChild(userContent);
+        userMessage.appendChild(userAvatar);
+        chatContainer.appendChild(userMessage);
+
+        // 滚动到底部
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+
+        // 清空输入框
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>

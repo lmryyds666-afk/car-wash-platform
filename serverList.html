@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服务列表</title>
+
+  <script>
+    window.onload = function() {
+
+      // 检查本地是否有token
+      const token = localStorage.getItem('token');
+      if (token) {
+        // 如果有token，自动登录
+        fetch('php/autoLogin.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: `token=${encodeURIComponent(token)}`
+        })
+          .then(response => response.json())
+          .then(data => {
+          if (data.status === '登录成功') {
+            localStorage.setItem('username', data.username);
+            // 更新页面中的登录状态
+            const userHead = document.getElementById('userHead');
+            const loginLink = document.getElementById('loginLink');
+            const userstats = localStorage.getItem('level');
+            if (loginLink) {
+              loginLink.textContent = data.username;
+              loginLink.style.fontSize = '20px';
+              loginLink.style.color = 'white';
+              if (userstats === '管理员') {
+                loginLink.href = 'admin.html';
+                userHead.href = 'admin.html';
+                loginLink.style.fontWeight = 'bold';
+              }else if (userstats === '超级管理员') {
+                loginLink.href = 'superAdmin.html';
+                userHead.href = 'superAdmin.html';
+                loginLink.style.fontWeight = 'bold';
+              }
+               else{
+                loginLink.href = 'personal.html';
+                userHead.href = 'personal.html';
+                loginLink.style.fontWeight = 'bold';
+              }
+            }
+            // 设置头像
+            const avatarImg = document.querySelector('.profile-avatar');
+            if (avatarImg) {
+              avatarImg.src = 'php/get/getHead.php?' + new Date().getTime();
+              avatarImg.onerror = function() {
+                this.src = 'picture/OIP-C.jpg';
+              }
+            }
+          }
+          }).catch(error => {
+              console.error('自动登录失败:', error);
+        });
+        fetch('php/get/getRating.php')
+                .then(response => response.json())
+                .then(data => {
+                  const container = document.querySelector('.testimonial-container');
+                  container.innerHTML = ''; // 清空现有内容
+                  // 随机排序数组
+                  data.sort(() => Math.random() - 0.5);
+                  // 取前6个评论
+                  const selectedTestimonials = data.slice(0, 6);
+                  //  创建 testimonial-item
+                  selectedTestimonials.forEach(testimonial => {
+                    const item = document.createElement('div');
+                    item.className = 'testimonial-item';
+                    item.innerHTML = `
+                    <img src="php/get/getCommentHead.php?username=${encodeURIComponent(testimonial.name)}" alt="用户头像" onerror="this.src='picture/OIP-C.jpg';">
+                    <div class="stars">${'★'.repeat(testimonial.star)}</div>
+                    <p>${testimonial.comment}</p>
+                    <h4>${testimonial.name}</h4>
+                    <p>评价时间：${testimonial.time}</p>
+                  `;
+                    container.appendChild(item);
+                  });
+                })
+                .catch(error => console.error('获取评价数据失败:', error));
+}
+
+        // 从localStorage获取用户名
+      const username = localStorage.getItem('username');
+      const avatarImg = document.querySelector('.profile-avatar');
+
+      if (username) {
+        // 更新页面中的登录状态
+        const userHead = document.getElementById('userHead');
+        const loginLink = document.getElementById('loginLink');
+        if (loginLink) {
+          loginLink.textContent = username;
+          loginLink.style.color = 'white';
+          loginLink.style.fontSize = '20px';
+          loginLink.style.fontWeight = 'bold';
+          loginLink.href = 'personal.html';
+          userHead.href = 'personal.html';
+        }
+        // 初始化时检查并设置默认头像
+        if (avatarImg) {
+          // 添加时间戳避免缓存
+          avatarImg.src = 'php/get/getHead.php?' + new Date().getTime();
+
+          // 添加错误处理，如果头像加载失败则显示默认头像
+          avatarImg.onerror = function() {
+            this.src = 'picture/OIP-C.jpg'; // 确保路径与PHP文件一致
+          }
+        }
+      } else {
+        // 如果没有用户名，显示默认登录链接
+        const loginLink = document.getElementById('loginLink');
+        if (loginLink) {
+          loginLink.textContent = '登录';
+          loginLink.href = 'login.html';
+        }
+        // 强制显示默认头像
+        if (avatarImg) {
+          avatarImg.src = 'picture/OIP-C.jpg';
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全局样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #e0f7fa;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* 导航栏样式 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+      backdrop-filter: blur(10px);
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.56);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-right: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      transition: color 0.3s ease;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul li a:hover {
+      color: #00bcd4;
+    }
+
+    /* 首页横幅样式 */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: url('picture/serverPicture/shou.jpg') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 10%;
+    }
+
+    .hero h1 {
+      font-size: 72px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 28px;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 18px 40px;
+      background-color: #00bcd4;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 20px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:hover {
+      background-color: #009688;
+      transform: translateY(-3px);
+    }
+
+    /* 服务介绍部分样式 */
+    .services {
+      padding: 120px 5%;
+      text-align: center;
+      background: linear-gradient(to bottom, #f0f9ff, #e0f7fa);
+      position: relative;
+    }
+
+    .services::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('picture/serverPicture/zhong.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .services h2 {
+      font-size: 56px;
+      margin-bottom: 80px;
+      color: #0077b6;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-item {
+      width: 80%;
+      max-width: 1200px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .service-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .service-item:hover {
+      transform: scale(1.05);
+    }
+
+    .slider-container {
+      width: 45%;
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .service-item:hover .slider-container {
+      transform: scale(1.05);
+    }
+
+    .slider {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .slider img {
+      width: 25%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .slider-container:hover .slider-text {
+      opacity: 1;
+    }
+
+    .service-info {
+      width: 45%;
+      text-align: left;
+    }
+
+    .service-info h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #0077b6;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-info p {
+      font-size: 18px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .service-info ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 用户评价模块样式 */
+    .testimonials {
+      padding: 120px 5%;
+      text-align: center;
+      background: linear-gradient(to bottom, #e0f7fa, #f0f9ff);
+      position: relative;
+    }
+
+    .testimonials::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('picture/serverPicture/zhong.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .testimonials h2 {
+      font-size: 56px;
+      margin-bottom: 80px;
+      color: #0077b6;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-item {
+      width: 300px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .testimonial-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-item .stars {
+      color: #FFD700;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-item p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-item h4 {
+      font-size: 18px;
+      color: #0077b6;
+    }
+
+    /* 页脚样式 */
+    footer {
+      background: linear-gradient(to top, rgb(0, 0, 0), rgba(250, 250, 250, 0.44));
+      padding: 30px 5%;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <nav>
+    <div class="logo">极致洗车</div>
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="#">服务一览</a></li>
+      <li><a href="rinse.html">清洗预约</a></li>
+      <li><a href="serverprice.html">清洗价格表</a></li>
+      <li><a href="washmap.html">map</a></li>
+      <li><a href="video/about.mp4">关于我们</a></li>
+
+    </ul>
+    <div class="login" style="display: flex;justify-content: space-around">
+      <a href="Login.html" id="userHead"><img src="php/get/getHead.php" style="height: 32px;width: 32px;border-radius: 25px" alt="用户头像" class="profile-avatar" id="head"></a>
+      <a href="Login.html" style="text-decoration: none;color: #686868;" id="loginLink">登录</a>
+    </div>
+  </nav>
+
+  <!-- 首页横幅 -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>专业的洗车服务</h1>
+      <p>为您的爱车提供极致清洁与呵护</p>
+      <a href="#services" class="btn">了解更多</a>
+    </div>
+  </section>
+
+  <!-- 服务介绍部分 -->
+  <section class="services" id="services">
+    <h2>我们的服务项目</h2>
+    <div class="service-container">
+      <div class="service-item">
+        <div class="slider-container">
+          <div class="slider">
+            <img src="picture/serverPicture/1.jpg" alt="精致洗车1">
+            <img src="picture/serverPicture/2.jpg" alt="精致洗车2">
+            <img src="picture/serverPicture/3.jpg" alt="精致洗车3">
+            <img src="picture/serverPicture/4.jpg" alt="精致洗车4">
+          </div>
+          <div class="slider-text">
+            <p>深度清洁车身，去除污渍，让您的爱车焕然一新。</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3>精致洗车</h3>
+          <p>我们的精致洗车服务采用先进的洗车技术和高品质的清洁用品，为您的爱车提供全方位的清洁呵护。从车身表面到轮胎轮毂，每一个细节都经过精心处理，确保彻底去除污垢和杂质。</p>
+          <ul>
+            <li>使用环保清洁液，不伤车漆。</li>
+            <li>专业人员手工擦拭，保证清洁效果。</li>
+            <li>对车身缝隙、角落等部位进行深度清洁。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="slider-container">
+          <div class="slider">
+            <img src="picture/serverPicture/5.jpg" alt="内饰清洁1">
+            <img src="picture/serverPicture/6.jpg" alt="内饰清洁2">
+            <img src="picture/serverPicture/7.jpg" alt="内饰清洁3">
+            <img src="picture/serverPicture/8.jpg" alt="内饰清洁4">
+          </div>
+          <div class="slider-text">
+            <p>全面清洁内饰，消毒除味，营造舒适健康的驾乘环境。</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3>内饰清洁</h3>
+          <p>车内内饰长时间使用会积累灰尘、污渍和细菌，影响驾乘体验和健康。我们的内饰清洁服务将对车内的座椅、仪表盘、地毯等进行深度清洁和消毒，有效去除异味，为您打造一个干净、舒适、健康的车内空间。</p>
+          <ul>
+            <li>采用专业的内饰清洁剂，温和不刺激。</li>
+            <li>对座椅进行深层去污和杀菌处理。</li>
+            <li>使用臭氧消毒技术，去除车内异味。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="slider-container">
+          <div class="slider">
+            <img src="picture/serverPicture/9.jpg" alt="打蜡护理1">
+            <img src="picture/serverPicture/10.jpg" alt="打蜡护理2">
+            <img src="picture/serverPicture/11.jpg" alt="打蜡护理3">
+            <img src="picture/serverPicture/12.jpg" alt="打蜡护理4">
+          </div>
+          <div class="slider-text">
+            <p>专业打蜡，保护车漆，增加光泽，延长车辆使用寿命。</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3>打蜡护理</h3>
+          <p>打蜡是保护车漆的重要手段之一。我们的打蜡护理服务使用优质的蜡质材料，通过专业的打蜡工艺，在车漆表面形成一层坚固的保护膜，有效防止紫外线、酸雨、氧化等对车漆的损害，同时增加车漆的光泽度，让您的爱车始终保持亮丽如新。</p>
+          <ul>
+            <li>选用高品质的天然蜡，环保无害。</li>
+            <li>专业技师手工打蜡，确保均匀覆盖。</li>
+            <li>提供多种蜡质选择，满足不同需求。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="slider-container">
+          <div class="slider">
+            <img src="picture/serverPicture/13.jpg" alt="抛光处理1">
+            <img src="picture/serverPicture/14.jpg" alt="抛光处理2">
+            <img src="picture/serverPicture/15.jpg" alt="抛光处理3">
+            <img src="picture/serverPicture/16.jpg" alt="抛光处理4">
+          </div>
+          <div class="slider-text">
+            <p>去除车漆表面细微划痕和氧化层，使车漆恢复光亮。</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3>抛光处理</h3>
+          <p>随着时间的推移，车漆表面可能会出现细微划痕和氧化现象，影响车辆的外观。我们的抛光处理服务利用专业的抛光设备和技术，对车漆表面进行精细打磨，有效去除划痕和氧化层，恢复车漆的原有光泽和光滑度，让您的爱车重焕光彩。</p>
+          <ul>
+            <li>采用先进的抛光工艺，效果显著。</li>
+            <li>经验丰富的技师操作，确保安全无损伤。</li>
+            <li>抛光后进行上光保护，延长效果保持时间。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="slider-container">
+          <div class="slider">
+            <img src="picture/serverPicture/17.jpg" alt="发动机清洁1">
+            <img src="picture/serverPicture/18.jpg" alt="发动机清洁2">
+            <img src="picture/serverPicture/19.jpg" alt="发动机清洁3">
+            <img src="picture/serverPicture/20.jpg" alt="发动机清洁4">
+          </div>
+          <div class="slider-text">
+            <p>专业清洁发动机舱，去除油污和灰尘，保障发动机性能。</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3>发动机清洁</h3>
+          <p>发动机舱内积累的油污和灰尘会影响发动机的散热和性能，甚至可能导致故障。我们的发动机清洁服务由专业人员操作，使用专用的清洁剂和工具，对发动机舱内的各个部件进行全面清洁，去除油污和灰尘，保障发动机的正常运行和使用寿命。</p>
+          <ul>
+            <li>采用环保型发动机清洁剂，安全可靠。</li>
+            <li>对发动机表面、线束、管道等进行细致清洁。</li>
+            <li>清洁后进行防护处理，防止再次积尘。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="slider-container">
+          <div class="slider">
+            <img src="picture/serverPicture/20.jpg" alt="车漆镀膜1">
+            <img src="picture/serverPicture/21.jpg" alt="车漆镀膜2">
+            <img src="picture/serverPicture/23.jpg" alt="车漆镀膜3">
+            <img src="picture/serverPicture/24.jpg" alt="车漆镀膜4">
+          </div>
+          <div class="slider-text">
+            <p>在车漆表面形成一层保护膜，增强车漆硬度和抗污能力。</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3>车漆镀膜</h3>
+          <p>车漆镀膜是一种高端的车漆保护方式。我们的车漆镀膜服务使用先进的镀膜材料，在车漆表面形成一层透明、坚硬的保护膜，不仅可以增强车漆的硬度和抗刮擦能力，还能有效抵抗紫外线、酸雨、鸟粪等对车漆的侵蚀，让您的爱车长期保持完美状态。</p>
+          <ul>
+            <li>选用进口高品质镀膜材料，性能卓越。</li>
+            <li>专业施工团队，确保镀膜效果均匀持久。</li>
+            <li>提供售后保障，让您无后顾之忧。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价模块 -->
+  <section class="testimonials">
+    <h2>用户评价</h2>
+    <div class="testimonial-container">
+      <div class="testimonial-item">
+        <img src="picture/serverPicture/yang.jpg" alt="用户1">
+        <div class="stars">★★★★★</div>
+        <p>这家洗车店的服务太棒了！工作人员非常专业，洗车很细致，洗完后车子焕然一新，以后就认准这家了。</p>
+        <h4>杨顺利</h4>
+      </div>
+      <div class="testimonial-item">
+        <img src="picture/serverPicture/user.jpg" alt="用户2">
+        <div class="stars">★★★★★</div>
+        <p>内饰清洁做得非常到位，不仅干净还没有异味，感觉车内环境都提升了一个档次，会推荐给朋友。</p>
+        <h4>深</h4>
+      </div>
+      <div class="testimonial-item">
+        <img src="picture/serverPicture/li.jpg" alt="用户3">
+        <div class="stars">★★★★★</div>
+        <p>打蜡护理效果很明显，车漆变得光亮又顺滑，价格也很合理，性价比超高。</p>
+        <h4>李梦冉</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer><img src="picture/logo.png" alt="" width="40px" height="50px"><br>
+  版权归属于&copy;预约洗车平台
+    <p>地址：吉林省通化市</p>
+    <p>电话：1234567890</p>
+  </footer>
+
+  <script>
+    // 轮播图切换逻辑（这里只是简单示例，可根据需求扩展）
+    const sliders = document.querySelectorAll('.slider');
+    sliders.forEach(slider => {
+      let currentIndex = 0;
+      const slides = slider.querySelectorAll('img');
+      const slideCount = slides.length;
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % slideCount;
+        slider.style.transform = `translateX(-${currentIndex * 25}%)`;
+      }, 3000);
+    });
+  </script>
+</body>
+
+</html>

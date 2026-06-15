@@ -1,0 +1,77 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.box{
+    width: 100%;
+    height: 100vh;
+    background-image: url("../picture/car.jpg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+.loginBox{
+    background-color:rgba(255,255,255,0.5);
+    width: 300px;
+    height:350px;
+    padding: 20px 10px;
+    position: absolute;
+    border-radius: 10px;
+    right: 100px;
+    top: calc(50% - 170px);
+    /*第一个值x轴偏移量 第二个值y轴偏移量 第三个值阴影模糊半径 第四个值阴影扩展半径 第五个值阴影颜色*/
+    box-shadow: 0 0 20px 0 rgba(0,0,0,0.6);
+}
+.sign{
+    margin-bottom: 20px;
+}
+.sign:nth-child(1){
+    color: chocolate;
+    font-size: 20px;
+}
+.input{
+    display: flex;
+    justify-content: flex-start;
+    align-content: center;
+    background: white;
+    border-radius: 25px;
+    padding: 5px;
+    margin-bottom: 15px;
+
+}
+.input img{
+    margin-right: 10px;
+}
+.input input{
+    border: none;
+    outline: none;
+}
+.forget{
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    font-size: 12px;
+    color: chocolate;
+}
+.reg{
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    font-size: large;
+    color: white;
+    background-color: chocolate;
+    border-radius: 25px;
+    margin-top: 20px;
+    transition: all 0.5s ease;
+}
+.reg:hover{
+    transform: translateY(-5px);
+    border: #F88400;
+    box-shadow: #3a3a3a 0 0 10px;
+}
+.text{
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+}

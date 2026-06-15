@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", sans-serif;
+    background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%); /*背景渐变色*/
+    min-height: 100vh;
+}
+
+.bg {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+#back{
+    display: flex;
+    position: absolute;
+    background-color: rgba(255,255,255,0.3);
+    border-radius: 15px;
+    text-shadow: 0 6px 8px 5px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: auto;
+    padding: 5px;
+    left: 0;
+    top: 0;
+}
+
+#back{
+    transition: 0.5s ease;
+}
+#back:hover{
+    transition: 0.5s ease;
+    transform: scale(1.2) translateY(5px);
+}
+#back a{
+    color: #34495e;
+}
+
+#headline {
+    text-align: center;
+    padding: 40px 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+#headline h1 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.table{
+    width: 27%;
+    margin: 30px auto auto;
+    padding: 20px;
+    border-radius: 15px;
+    color: #34495e;
+    background: rgba(255, 255, 255, 0.3);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+.table li{
+    width: 100%;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-around;
+}
+.table label{
+    margin-top: 5px;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+.table input{
+    border-bottom: #34495e solid 1px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-size: 17px;
+    outline: none;
+    margin: 10px 0;
+    background: none;
+}
+form button{
+    width: auto;
+    height: 30px;
+    border-radius: 5px;
+    font-size: 20px;
+    color: #34495e;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    margin: 30px 0;
+    transition: 0.5s ease;
+}
+form button:hover{
+    box-shadow: -3px 7px 3px 3px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-9px);
+}
+#Dialog{
+    display: none;
+    position: fixed;
+    text-align: center;
+    justify-content: space-around;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.71);
+    padding: 20px;
+    border-radius: 15px;
+}
+#dialog-content{
+    display: flex;
+    justify-content: space-between;
+}
+#dialog-content,h3{
+    flex-direction: column;
+}
